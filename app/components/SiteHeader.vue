@@ -4,11 +4,18 @@ const currentSiteRoute = useRoute()
 const isConoceDicisHeader = computed(() => currentSiteRoute.path.startsWith('/conoce-dicis'))
 
 const pendingPages = [
-  { label: 'Conócenos más', disabled: true },
-  { label: 'Beneficios de tu correo', disabled: true },
+  { label: 'Conócenos más', to: '/conocenos' },
+  { label: 'Beneficios de tu correo', to: '/beneficios' },
   { label: 'Conoce DICIS', to: '/conoce-dicis' },
   { label: 'Galería', to: '/galeria' },
 ]
+
+const mobilePages = computed(() => isConoceDicisHeader.value
+  ? [
+      { label: 'Inicio', to: '/' },
+      ...pendingPages.filter(page => page.label !== 'Conoce DICIS'),
+    ]
+  : pendingPages)
 
 const navigationUi = {
   root: 'header-navigation-menu',
@@ -72,7 +79,7 @@ const navigationUi = {
     <template #content>
       <nav id="mobile-navigation" class="mobile-navigation" aria-label="Navegación principal">
         <UNavigationMenu
-          :items="pendingPages"
+          :items="mobilePages"
           orientation="vertical"
           variant="link"
           :ui="navigationUi"
