@@ -86,6 +86,10 @@ const conoceDicisProcedureLinks = [
 
       <div class="conoce-dicis-procedures__group">
         <p class="conoce-dicis-procedures__description">Consulta el portal y conoce los requisitos, formatos y opciones de trámite de Asuntos Escolares.</p>
+        <NuxtLink to="/conoce-dicis/tramites#catalogo-tramites" class="bee-button mb-5">
+          Ver guías de trámites
+          <UIcon name="i-lucide-arrow-right" class="size-4" aria-hidden="true" />
+        </NuxtLink>
         <ConoceDicisOfficialLinks :items="conoceDicisProcedureLinks" :columns="2" />
       </div>
     </section>

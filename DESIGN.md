@@ -144,7 +144,7 @@ Texto en JetBrains Mono con forma de comentario de código: `// sobre nosotros`,
 | **Pill de header** | La `.bee-button--pill` existente, alto mínimo 44 px. |
 | **Distintivo del hero** | Línea editorial sin fondo ni borde, en mono mayúsculas con `letter-spacing: .14em`: hexágono de contorno amarillo con núcleo relleno + «Grupo estudiantil» en amarillo + filete amarillo de 1 px + «DICIS · Universidad de Guanajuato» en `--bee-text-on-hero`. Sustituye a la pill con punto, que se veía genérica. El filete se oculta en ≤600 px. |
 | **Tag** | Pill amarilla, texto `--bee-header`, mono 11 px en mayúsculas. Se usa en el bento. |
-| **Filtro** | Botón pill de 44 px de alto; el activo usa fondo navy con texto blanco y `aria-pressed="true"`. |
+| **Filtro** | Botón pill de 44 px de alto; el activo usa fondo navy con texto blanco y `aria-pressed="true"`. Trámites combina este patrón con un campo de búsqueda y muestra las guías como tarjetas enlazadas. |
 | **Tarjeta de código** | Fondo `rgb(4 26 43 / 88%)`, borde `rgb(255 255 255 / 12%)`, barra con tres puntos y nombre de archivo `beedevelopers.ts`, código en mono 14 px con resaltado de sintaxis estilo Material. Es decorativa: el texto debe poder leerse, pero no es contenido esencial. |
 | **Franja de cifras** | Tarjeta blanca de 4 columnas (2×2 en móvil) montada `-78px` sobre el hero; separadores `#eef1f4`. Se marca como lista de definiciones (`dl`). El `+` de la primera cifra va en `#e0b100`. |
 | **Chip de actividad** | Pill `#f4f6f8` con borde `#e3e8ec`, texto navy mono 14 px y viñeta hexagonal con un color distinto por actividad (definido junto a cada nombre en `HomeActivityMarquee.vue`). El color solo vive en la viñeta, nunca en el texto ni en el fondo. Nombra actividades del grupo, no tecnologías. |

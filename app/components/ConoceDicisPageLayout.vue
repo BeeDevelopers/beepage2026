@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Navegación y encabezado compartidos solo por las páginas Conoce DICIS.
-type ConoceDicisSectionKey = 'calendario' | 'grupos' | 'accesos'
+type ConoceDicisSectionKey = 'calendario' | 'grupos' | 'accesos' | 'tramites'
 
 const conoceDicisLayoutProps = defineProps<{
   active?: ConoceDicisSectionKey
@@ -9,7 +9,8 @@ const conoceDicisLayoutProps = defineProps<{
 const conoceDicisNavigation = [
   { key: 'calendario', label: 'Calendario anual', to: '/conoce-dicis/calendario' },
   { key: 'grupos', label: 'Grupos organizados', to: '/conoce-dicis/grupos-organizados' },
-  { key: 'accesos', label: 'Accesos rápidos y trámites', to: '/conoce-dicis/accesos-rapidos' },
+  { key: 'accesos', label: 'Accesos rápidos', to: '/conoce-dicis/accesos-rapidos' },
+  { key: 'tramites', label: 'Trámites', to: '/conoce-dicis/tramites#catalogo-tramites' },
 ] satisfies Array<{ key: ConoceDicisSectionKey, label: string, to: string }>
 </script>
 
@@ -227,13 +228,7 @@ const conoceDicisNavigation = [
     gap: 7px;
     padding: 8px 9px;
     font-size: 12px;
-  }
-
-  .conoce-dicis-navigation__link:last-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: fit-content;
-    max-width: 100%;
+    text-align: center;
   }
 
   .conoce-dicis-main {
