@@ -311,25 +311,6 @@ onMounted(() => {
       </UContainer>
     </section>
 
-    <section class="bg-(--bee-cream) py-14 sm:py-24" aria-labelledby="gallery-share-title">
-      <UContainer class="flex flex-wrap items-center justify-between gap-8">
-        <div class="min-w-0">
-          <p class="font-mono text-[13px] tracking-[.08em] text-[#8a6d00]">
-            // ¿tienes fotos?
-          </p>
-          <h2 id="gallery-share-title" class="mt-2.5 text-3xl leading-tight font-bold text-(--bee-navy) sm:text-4xl">
-            Comparte tus fotos de un evento
-          </h2>
-          <p class="mt-3 text-base leading-relaxed text-(--bee-text)">
-            [Texto con el canal para enviarlas: correo, Drive o redes del grupo.]
-          </p>
-        </div>
-        <UButton class="bee-button" disabled>
-          [Enviar fotos]
-        </UButton>
-      </UContainer>
-    </section>
-
     <UModal
       v-model:open="isLightboxOpen"
       :title="openedPhoto?.event || 'Fotografía'"

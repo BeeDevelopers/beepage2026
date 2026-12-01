@@ -190,7 +190,7 @@ Las imágenes se sirven con `NuxtImg` (`format="webp"`, `loading="lazy"` salvo l
 ### Página Galería
 
 - Ruta `/galeria` (`app/pages/galeria.vue`), construida con utilidades de Tailwind y componentes de Nuxt UI (`UContainer`, `UBreadcrumb`, `UButton`, `USelect`, `UBadge`, `UModal`), sin componentes propios.
-- Estructura: banda navy con panal, migas en 16 px (sin etiqueta de sección, porque ya nombran la página), H1 «Momentos de BeeDevelopers» y contadores → barra de filtros fija (tipo de evento con `aria-pressed` y año) → mosaico → «Cargar más fotos» → banda crema «Comparte tus fotos».
+- Estructura: banda navy con panal, migas en 16 px (sin etiqueta de sección, porque ya nombran la página), H1 «Momentos de BeeDevelopers» y contadores → barra de filtros fija (tipo de evento con `aria-pressed` y año) → mosaico → «Cargar más fotos».
 - Mosaico tipo Pinterest con columnas CSS: 2 columnas en móvil, 3 desde 768 px y 4 desde 1024 px. Las celdas usan cuatro formas (`landscape` 4:3, `square` 1:1, `portrait` 3:4, `tall` 2:3) para mantener el aspecto de collage. La forma se asigna sola: al cargar la foto se detecta su orientación y se alterna entre las dos formas compatibles (horizontal → `landscape`/`square`; vertical → `portrait`/`tall`) según su posición en la lista. El campo opcional `shape` fuerza una forma concreta.
 - Las fotos se listan en `app/utils/galleryPhotos.ts` y los archivos van en `public/images/galeria/`. Mientras el archivo no exista, la celda muestra un marcador con la ruta esperada; evento y año vacíos se muestran como `[Evento]` y `[AÑO]`.
 - Una foto cargada se eleva y hace zoom al pasar el cursor (§2.6) y abre un visor ampliado.
@@ -260,4 +260,4 @@ Las imágenes se sirven con `NuxtImg` (`format="webp"`, `loading="lazy"` salvo l
 - [ ] Testimonios con autorización de los integrantes para reincorporar «Voces».
 - [ ] Formulario de registro real en el `slot` de «Únete».
 - [ ] `PhotoCard.vue` y sus estilos ya no se usan en inicio: decidir si se eliminan o se reutilizan en otra página.
-- [ ] Fotos, eventos y años reales de la Galería (`app/utils/galleryPhotos.ts`), y canal de «Comparte tus fotos».
+- [ ] Fotos, eventos y años reales de la Galería (`app/utils/galleryPhotos.ts`).
