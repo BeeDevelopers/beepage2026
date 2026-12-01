@@ -1,4 +1,4 @@
-import { beneficios, type Beneficio } from '~/utils/beneficios'
+import { beneficios, beneficiosCatalogo, type Beneficio } from '~/utils/beneficios'
 import { contenidoGuiasUG, flujoDescargaUg, type GuiaBeneficioUg } from '~/data/contenidoGuiasUG'
 
 export type GuiaTipo = 'pagina' | 'modal'
@@ -41,12 +41,12 @@ function genericGuide(beneficio: Beneficio): GuiaBeneficio {
       tipo: 'modal',
       destinoId: beneficio.id,
       estado: 'limitada',
-      resumen: `${beneficio.nombre} aparece dentro del GitHub Student Developer Pack. GitHub debe aprobar tu condición de estudiante y cada socio aplica sus propios términos.`,
+      resumen: beneficio.id === 'github-education' ? beneficio.resumen : `${beneficio.nombre} aparece dentro del GitHub Student Developer Pack. GitHub debe aprobar tu condición de estudiante y cada socio aplica sus propios términos.`,
       requisitos: ['Cuenta de GitHub.', 'Aprobación vigente de GitHub Education.', 'Revisar los requisitos y límites del socio antes de activar la oferta.'],
       pasos: [
         'Abre GitHub Education e inicia el proceso de solicitud del Student Developer Pack.',
         'Completa la verificación académica que solicite GitHub y espera la aprobación de tu cuenta.',
-        `Cuando tu cuenta sea aprobada, busca ${beneficio.nombre} dentro del Pack y abre la oferta del socio.`,
+        beneficio.id === 'github-education' ? 'Cuando tu cuenta sea aprobada, explora las ofertas del Pack y abre la ficha del socio que te interese.' : `Cuando tu cuenta sea aprobada, busca ${beneficio.nombre} dentro del Pack y abre la oferta del socio.`,
         'Lee los términos del socio y activa la oferta únicamente desde el enlace que muestre GitHub.',
       ],
       consideraciones: ['La presencia de una oferta en el Pack no garantiza que sus requisitos, región, duración o disponibilidad sean iguales para todas las cuentas.', 'GitHub Education y el proveedor, no BeeDevelopers ni la UG, gestionan la aprobación y las condiciones de esta oferta.'],
@@ -61,11 +61,11 @@ function genericGuide(beneficio: Beneficio): GuiaBeneficio {
       tipo: 'modal',
       destinoId: beneficio.id,
       estado: 'limitada',
-      resumen: `${beneficio.nombre} aparece en el directorio de Student Beans México. El descuento o la promoción debe confirmarse en la ficha vigente de la marca.`,
+      resumen: beneficio.id === 'student-beans-mexico' ? beneficio.resumen : `${beneficio.nombre} aparece en el directorio de Student Beans México. El descuento o la promoción debe confirmarse en la ficha vigente de la marca.`,
       requisitos: ['Cuenta de Student Beans, si la plataforma la solicita.', 'Comprobante de estudiante y condiciones que indique la marca.'],
       pasos: [
         'Abre el directorio oficial de Student Beans México.',
-        `Busca ${beneficio.nombre} y abre la ficha actual de la marca.`,
+        beneficio.id === 'student-beans-mexico' ? 'Busca la marca que te interese y abre su ficha actual.' : `Busca ${beneficio.nombre} y abre la ficha actual de la marca.`,
         'Lee el porcentaje, vigencia, región y método de validación antes de continuar.',
         'Sigue el enlace o código que entregue Student Beans y confirma las condiciones directamente con la marca.',
       ],
@@ -139,7 +139,7 @@ function buildGuide(beneficio: Beneficio): GuiaBeneficio {
 }
 
 export const guiasBeneficios: Record<string, GuiaBeneficio> = Object.fromEntries(
-  beneficios.map(beneficio => [beneficio.id, buildGuide(beneficio)]),
+  [...beneficios, ...beneficiosCatalogo].map(beneficio => [beneficio.id, buildGuide(beneficio)]),
 )
 
 export function obtenerGuia(id: string) {

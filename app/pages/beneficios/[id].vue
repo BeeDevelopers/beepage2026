@@ -1,12 +1,19 @@
 <script setup lang="ts">
-import { beneficios, estadosBeneficio, tiposBeneficio, iconoBeneficio } from '~/utils/beneficios'
+import { beneficiosCatalogo, obtenerBeneficio, obtenerPaquete, estadosBeneficio, tiposBeneficio, normalizarBusqueda } from '~/utils/beneficios'
 import { obtenerGuia } from '~/data/mapaGuiasCatalogo'
 
 const route = useRoute()
-const beneficio = computed(() => beneficios.find(item => item.id === route.params.id))
+const beneficio = computed(() => obtenerBeneficio(String(route.params.id)))
 if (!beneficio.value) throw createError({ statusCode: 404, statusMessage: 'Beneficio no encontrado' })
 useSeoMeta({ title: () => `${beneficio.value?.nombre} | Beneficios BeeDevelopers`, description: () => beneficio.value?.resumen })
-const related = computed(() => beneficios.filter(item => item.categoria === beneficio.value?.categoria && item.id !== beneficio.value?.id).slice(0, 3))
+const paquetePadre = computed(() => {
+  const paquete = obtenerPaquete(String(route.params.id))
+  return paquete?.id !== beneficio.value?.id ? paquete : undefined
+})
+const related = computed(() => beneficiosCatalogo.filter(item => item.categoria === beneficio.value?.categoria && item.id !== beneficio.value?.id && item.id !== paquetePadre.value?.id).slice(0, 3))
+const busquedaIncluidos = ref('')
+watch(() => route.params.id, () => { busquedaIncluidos.value = ''; guiaAbierta.value = false })
+const incluidosVisibles = computed(() => (beneficio.value?.incluidos ?? []).filter(item => normalizarBusqueda(`${item.nombre} ${item.resumen}`).includes(normalizarBusqueda(busquedaIncluidos.value.trim()))))
 const sourceHost = computed(() => beneficio.value ? new URL(beneficio.value.urlFuente).hostname : '')
 const guia = computed(() => beneficio.value ? obtenerGuia(beneficio.value.id) : undefined)
 const guiaPagina = computed(() => {
@@ -23,16 +30,40 @@ const guiaAbierta = ref(false)
       <HoneycombPattern class="benefits-honeycomb" />
       <div class="home-container">
         <nav aria-label="Ruta de navegación" class="benefits-breadcrumb"><NuxtLink to="/beneficios">Beneficios de tu correo</NuxtLink><span aria-hidden="true">/</span><span>{{ beneficio.categoria }}</span></nav>
-        <span class="benefit-icon"><UIcon :name="iconoBeneficio(beneficio)" /></span>
+        <BeneficiosLogo :beneficio="beneficio" />
         <h1>{{ beneficio.nombre }}<span>;</span></h1>
         <p class="benefit-status"><UIcon name="i-lucide-info" />{{ estadosBeneficio[beneficio.estado] }}</p>
       </div>
     </header>
     <div class="benefits-body home-container">
+      <aside v-if="paquetePadre" class="benefits-notice"><UIcon name="i-lucide-package" /><p>Este beneficio forma parte de <NuxtLink :to="`/beneficios/${paquetePadre.id}`">{{ paquetePadre.nombre }}. Ver el programa completo →</NuxtLink></p></aside>
       <div class="benefits-detail-layout">
         <article class="benefits-detail-content">
-          <span class="benefit-type" :class="`benefit-type--${beneficio.tipo}`">{{ tiposBeneficio[beneficio.tipo] }}</span>
+          <span class="benefit-type" :class="`benefit-type--${beneficio.tipo}`">{{ beneficio.incluidos ? `${beneficio.incluidos.length} beneficios agrupados` : tiposBeneficio[beneficio.tipo] }}</span>
           <h2>¿Qué incluye?</h2><p>{{ beneficio.resumen }}</p>
+          <section v-if="beneficio.incluidos" class="benefits-package" aria-labelledby="included-benefits-title">
+            <h2 id="included-benefits-title">Beneficios de este programa</h2>
+            <p>Abre cada beneficio para consultar sus requisitos y fuente. Las condiciones pueden variar entre aplicaciones, modalidades y proveedores.</p>
+            <label v-if="beneficio.incluidos.length > 8" class="benefits-package-search">Buscar dentro del programa<input v-model="busquedaIncluidos" type="search" placeholder="Herramienta, marca o servicio…"></label>
+            <p v-if="busquedaIncluidos" role="status">{{ incluidosVisibles.length }} coincidencias</p>
+            <details v-for="item in incluidosVisibles" :key="item.id" class="benefits-package-item">
+              <summary><span class="benefits-package-brand"><BeneficiosLogo :beneficio="item" /><span>{{ item.nombre }}</span></span></summary>
+              <div class="benefits-package-item-body">
+                <span class="benefit-type" :class="`benefit-type--${item.tipo}`">{{ tiposBeneficio[item.tipo] }}</span>
+                <p class="benefit-status">{{ estadosBeneficio[item.estado] }}</p>
+                <p>{{ item.resumen }}</p>
+                <p><strong>Requisitos:</strong> {{ item.requisitos }}</p>
+                <p v-if="item.nota"><strong>Condiciones:</strong> {{ item.nota }}</p>
+                <p v-if="item.vencimiento" class="benefit-expiry">Fecha límite anunciada: {{ item.vencimiento.split('-').reverse().join('/') }}</p>
+                <p class="benefits-detail-date">Revisión documental: {{ item.ultimaRevision.split('-').reverse().join('/') }}.</p>
+                <div class="benefits-package-links">
+                  <a :href="item.urlFuente" target="_blank" rel="noopener noreferrer">Ver condiciones / fuente ↗</a>
+                  <NuxtLink v-if="obtenerGuia(item.id)?.tipo === 'pagina'" :to="`/beneficios/guia/${item.id}`">Ver guía de acceso →</NuxtLink>
+                  <NuxtLink v-else-if="item.id !== beneficio.id" :to="`/beneficios/${item.id}`">Ver ficha y guía de acceso →</NuxtLink>
+                </div>
+              </div>
+            </details>
+          </section>
           <h2>¿Quién puede usarlo y cómo acceder?</h2><p>{{ beneficio.requisitos }}</p>
           <h2>Condiciones que debes conocer</h2><p v-if="beneficio.nota">{{ beneficio.nota }}</p><p>{{ beneficio.contexto.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') }}</p>
           <h2>Vigencia y disponibilidad</h2>

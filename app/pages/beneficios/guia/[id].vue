@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { beneficios, estadosBeneficio, iconoBeneficio } from '~/utils/beneficios'
+import { beneficios, estadosBeneficio } from '~/utils/beneficios'
 import { obtenerGuia } from '~/data/mapaGuiasCatalogo'
 import type { GuiaPaso } from '~/data/contenidoGuiasUG'
 
@@ -48,7 +48,7 @@ const pasos = computed<GuiaPaso[]>(() => {
         </nav>
 
         <p class="ug-guide-kicker">
-          <span class="benefit-icon"><UIcon :name="iconoBeneficio(beneficio)" /></span>
+          <BeneficiosLogo :beneficio="beneficio" />
           {{ beneficio.grupo === 'Servicios y beneficios oficiales UG' ? 'Guía de servicio UG' : 'Guía de acceso' }}
         </p>
         <h1>{{ beneficio.nombre }}<span>;</span></h1>
