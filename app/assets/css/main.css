@@ -333,9 +333,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
 .conocenos-photo-placeholder { display: grid; place-items: center; border: 1.5px dashed #d9bf6a; border-radius: 16px; background: #fffdf6; color: var(--bee-yellow-ink); font-family: var(--font-mono); font-size: 13px; text-align: center; }
 .conocenos-photo-placeholder--dark { aspect-ratio: 16 / 7; border: 0; border-bottom: 1px dashed #3d6e94; border-radius: 0; background: #0a3759; color: #9db8cc; }
-.conocenos-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 14vw, 240px); gap: 18px; margin: clamp(32px, 3vw, 56px) 0 0; padding: 0; list-style: none; }
-.conocenos-mosaic li:first-child { grid-column: span 2; grid-row: span 2; }
-.conocenos-mosaic li:last-child { grid-column: span 2; }
+.conocenos-mosaic { display: grid; grid-template-columns: minmax(0, 2.9fr) repeat(2, minmax(0, 1fr)); gap: 18px; margin: clamp(32px, 3vw, 56px) 0 0; padding: 0; list-style: none; }
+.conocenos-mosaic li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: var(--bee-surface); }
+.conocenos-mosaic li:first-child { grid-row: span 2; aspect-ratio: auto; }
+.conocenos-mosaic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.conocenos-activity-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; }
 
 .conocenos-faq { display: flex; flex-wrap: wrap; gap: 40px clamp(48px, 6vw, 120px); }
 .conocenos-faq-intro { flex: 1 1 320px; min-width: 0; }
@@ -374,6 +376,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
 @media (max-width: 1100px) {
   .conocenos-activities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conocenos-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conocenos-mosaic li:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 2 / 1; }
   .header-inner { gap: 20px; }
   .site-logo img:last-child { width: 155px; }
   .footer-grid { gap: 28px; }
@@ -388,8 +392,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
 @media (max-width: 760px) {
   .conocenos-activities { grid-template-columns: 1fr; }
-  .conocenos-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .conocenos-mosaic li:first-child { grid-row: span 1; }
   .hero-inner { padding-bottom: 64px; }
   .home-stats { padding-top: 24px; }
   .stats-grid { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -69,31 +69,43 @@ const activities = [
   {
     title: 'DevWeek',
     tag: 'Desde 2020',
+    image: '/images/conocenos/devweek.jpg',
+    alt: 'Conferencia de la DevWeek en un auditorio de la DICIS, con estudiantes atentos a la ponente',
     text: 'Una semana de talleres, pláticas y conferencias sobre desarrollo de software, tecnología y habilidades profesionales. Reunimos a estudiantes, docentes y ponentes invitados para compartir herramientas y experiencias.',
   },
   {
     title: 'SheCodes',
     tag: 'Desde 2023',
+    image: '/images/conocenos/shecodes.jpg',
+    alt: 'Cartel de SheCodes, un espacio para que las mujeres de la Universidad aprendan a programar',
     text: 'Un espacio seguro para que las mujeres de la Universidad aprendan a programar entre compañeras. Una de sus ediciones incluyó un curso de Python básico para dar los primeros pasos en programación.',
   },
   {
     title: 'BeeMatch',
     tag: '14 de febrero',
+    image: '/images/conocenos/beematch.jpg',
+    alt: 'Cartel de BeeMatch 2026',
     text: 'Para el Día del Amor y la Amistad, combinamos programación y convivencia. Los participantes responden un cuestionario sobre sus gustos y nuestro algoritmo busca coincidencias entre sus respuestas.',
   },
   {
     title: 'Hackatones y Talent Land',
     tag: 'Cada año',
+    image: '/images/Proyectos/BeeCode.jpeg',
+    alt: 'Estudiantes trabajando en equipo durante Hack Day DICIS',
     text: 'Organizamos hackatones en la DICIS y formamos equipos para participar en competencias como NASA Space Apps Challenge. Cada año también asistimos a Talent Land para conocer proyectos y explorar distintas áreas de la tecnología.',
   },
   {
     title: 'Kermeses y ventas',
     tag: 'Días festivos',
+    image: '/images/conocenos/kermeses.jpg',
+    alt: 'Vasos de fruta con calcomanías de BeeDevelopers en el puesto del grupo',
     text: 'Cuando hay kermeses en la universidad, ponemos nuestro puesto. ¡Los Jarritos nunca faltan! Es otra forma de convivir con la comunidad fuera del salón y, además, contribuye a los fondos del grupo.',
   },
   {
     title: 'BeeTech Support',
     tag: 'Ayuda técnica',
+    image: '/images/conocenos/beetech-support.jpg',
+    alt: 'Mesa de BeeTech Support con limpiadores y el letrero «Limpia tus dispositivos»',
     text: 'Ayudamos a los estudiantes con su tecnología: les explicamos qué beneficios incluye su correo institucional, limpiamos sus dispositivos e instalamos los programas a los que tienen acceso con su cuenta.',
   },
 ]
@@ -132,8 +144,14 @@ watch(activeSection, (id) => {
   list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: 'smooth' })
 })
 
-// Mosaico de Comunidad: lugares para fotos de convivencia (pendientes). La primera es la grande.
-const communityPhotos = ['Toma de protesta', 'Reunión del grupo', 'Convivencia', 'Salida del grupo']
+// Comunidad: collage de fotos de convivencia interna. La primera ocupa el espacio grande; las demás van en 2 × 2.
+const communityPhotos = [
+  { label: 'Toma de protesta', image: '/images/conocenos/toma-de-protesta.jpg', alt: 'Toma de protesta de BeeDevelopers con autoridades de la Universidad de Guanajuato, Campus Irapuato-Salamanca' },
+  { label: 'Reunión del grupo', image: '/images/conocenos/reunion.jpg', alt: 'Integrantes de BeeDevelopers presentando una dinámica de propuestas en una reunión del grupo' },
+  { label: 'Convivencia', image: '/images/conocenos/convivencia.jpg', alt: 'Integrantes de BeeDevelopers reunidos con una invitada frente a la manta del grupo' },
+  { label: 'Mesa de GitHub', image: '/images/conocenos/mesa-github.jpg', alt: 'Mesa con calcomanías de GitHub, una taza de BeeDevelopers y hojas de referencia de Git' },
+  { label: 'Salida del grupo', image: '/images/conocenos/salida.jpg', alt: 'Integrantes de BeeDevelopers con la bandera del grupo durante una salida' },
+]
 
 const faqItems = [
   { label: '¿Necesito saber programar?', content: 'Puedes entrar aunque nunca hayas programado. El grupo también es un espacio para empezar.' },
@@ -330,8 +348,19 @@ const joinOptions = [
         </div>
         <ul class="conocenos-activities">
           <li v-for="activity in activities" :key="activity.title" class="conocenos-activity lift">
-            <!-- Foto pendiente: reemplazar por NuxtImg cuando esté en public/images/ -->
-            <div class="conocenos-photo-placeholder conocenos-photo-placeholder--dark" aria-hidden="true">
+            <NuxtImg
+              v-if="activity.image"
+              class="conocenos-activity-photo"
+              :src="activity.image"
+              :alt="activity.alt"
+              width="1600"
+              height="700"
+              sizes="100vw md:50vw lg:420px"
+              format="webp"
+              loading="lazy"
+            />
+            <!-- Foto pendiente: agregar image y alt en activities cuando esté en public/images/conocenos/ -->
+            <div v-else class="conocenos-photo-placeholder conocenos-photo-placeholder--dark" aria-hidden="true">
               [foto · {{ activity.title }}]
             </div>
             <div class="conocenos-activity-body">
@@ -361,10 +390,18 @@ const joinOptions = [
             Ver galería completa
           </UButton>
         </div>
-        <!-- Fotos pendientes: reemplazar cada lugar por NuxtImg cuando estén en public/images/ -->
-        <ul class="conocenos-mosaic" aria-hidden="true">
-          <li v-for="photo in communityPhotos" :key="photo" class="conocenos-photo-placeholder">
-            [foto · {{ photo }}]
+        <ul class="conocenos-mosaic">
+          <li v-for="photo in communityPhotos" :key="photo.label">
+            <NuxtImg
+              :src="photo.image"
+              :alt="photo.alt"
+              width="800"
+              height="600"
+              fit="inside"
+              sizes="100vw lg:800px"
+              format="webp"
+              loading="lazy"
+            />
           </li>
         </ul>
       </div>
