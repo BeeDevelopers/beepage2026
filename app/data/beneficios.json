@@ -2647,7 +2647,7 @@
     "nombre": "Primera Plus",
     "resumen": "Publica descuentos para estudiantes sujetos a disponibilidad.",
     "requisitos": "Verificar en taquilla reglas para ruta/periodo",
-    "urlFuente": "https://www.primeraplus.com.mx/ciudad-de-mexico/",
+    "urlFuente": "https://www.primeraplus.com.mx/descuentos/",
     "nota": "No afirmar 50% sin revisar reglamento exacto.",
     "estado": "credencial_estudiante",
     "estadoInvestigacion": "credencial_estudiante",

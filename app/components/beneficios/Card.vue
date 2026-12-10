@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { estadosBeneficio, tiposBeneficio, iconoBeneficio, resumenTarjeta, type Beneficio } from '~/utils/beneficios'
+import { estadosBeneficio, tiposBeneficio, resumenTarjeta, type BeneficioCatalogo } from '~/utils/beneficios'
+import logoAssets from '~/data/logosBeneficios.json'
 
-defineProps<{ beneficio: Beneficio }>()
+defineProps<{ beneficio: BeneficioCatalogo }>()
 </script>
 
 <template>
   <article class="benefit-card" :class="{ 'benefit-card--featured': beneficio.destacado }">
     <span v-if="beneficio.destacado" class="benefit-featured-label"><UIcon name="i-lucide-star" /> Destacado UG</span>
     <div class="benefit-card-heading">
-      <span class="benefit-icon" :class="`benefit-icon--${beneficio.tipo}`"><UIcon :name="iconoBeneficio(beneficio)" /></span>
+      <BeneficiosLogo :beneficio="beneficio" />
       <div>
         <h2>{{ beneficio.nombre }}</h2>
-        <span class="benefit-type" :class="`benefit-type--${beneficio.tipo}`">{{ tiposBeneficio[beneficio.tipo] }}</span>
+        <span class="benefit-type" :class="`benefit-type--${beneficio.tipo}`">{{ beneficio.incluidos ? `${beneficio.incluidos.length} beneficios agrupados` : tiposBeneficio[beneficio.tipo] }}</span>
       </div>
     </div>
     <p class="benefit-summary">{{ resumenTarjeta(beneficio) }}</p>
@@ -22,7 +23,7 @@ defineProps<{ beneficio: Beneficio }>()
       <a :href="beneficio.urlFuente" target="_blank" rel="noopener noreferrer" :aria-label="`Fuente de ${beneficio.nombre} (abre otra pestaña)`">Fuente <UIcon name="i-lucide-arrow-up-right" /></a>
     </div>
     <div v-if="beneficio.destacado" class="benefit-feature-art" aria-hidden="true">
-      <span>W</span><span>X</span><span>P</span><span>T</span>
+      <span v-for="app in ['word', 'excel', 'powerpoint', 'teams']" :key="app"><NuxtImg v-if="logoAssets.logos[`ms-${app}` as keyof typeof logoAssets.logos]" :src="logoAssets.logos[`ms-${app}` as keyof typeof logoAssets.logos].path" width="48" height="48" alt="" loading="lazy" /></span>
     </div>
   </article>
 </template>

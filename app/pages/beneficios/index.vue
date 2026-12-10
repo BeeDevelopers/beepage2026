@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { beneficios, categoriasBeneficio, estadosBeneficio, tiposBeneficio, normalizarBusqueda } from '~/utils/beneficios'
+import { beneficiosCatalogo, categoriasBeneficio, estadosBeneficio, tiposBeneficio, coincideBeneficio } from '~/utils/beneficios'
 
 useSeoMeta({
   title: 'Beneficios de tu correo | BeeDevelopers',
@@ -20,19 +20,12 @@ const type = queryFilter('tipo')
 const ugOnly = computed({ get: () => route.query.ug === '1', set: (value: boolean) => { void navigateTo({ path: '/beneficios', query: { ...route.query, ug: value ? '1' : undefined } }, { replace: true }) } })
 const limit = ref(17)
 watch(() => route.query, () => { limit.value = 17 })
-const priority = ['Microsoft 365 Educación', 'Spotify Premium Estudiantes', 'YouTube Premium Estudiantes', 'GitHub Pro', 'Adobe Creative Cloud UG', 'Notion Education', 'Figma for Education', 'Microsoft Azure for Students', 'Autodesk Education', 'Apple Store Educación México', 'JetBrains Student Pack']
-const sorted = [...beneficios].sort((a, b) => {
+const priority = ['Microsoft 365 Educación', 'GitHub Education · Student Developer Pack', 'Spotify Premium Estudiantes', 'YouTube para estudiantes', 'Adobe Creative Cloud UG', 'Notion Education', 'Figma for Education', 'Microsoft Azure for Students', 'Autodesk Education', 'Apple Store Educación México', 'JetBrains Student Pack', 'Biblioteca Digital UG', 'Student Beans México']
+const sorted = [...beneficiosCatalogo].sort((a, b) => {
   const rank = (name: string) => { const index = priority.indexOf(name); return index < 0 ? priority.length : index }
   return rank(a.nombre) - rank(b.nombre)
 })
-const filtered = computed(() => {
-  const terms = normalizarBusqueda(search.value.trim()).split(/\s+/).filter(Boolean)
-  return sorted.filter(item => (!category.value || item.categoria === category.value)
-    && (!status.value || item.estado === status.value)
-    && (!type.value || item.tipo === type.value)
-    && (!ugOnly.value || item.estado === 'ug_confirmado')
-    && terms.every(term => normalizarBusqueda(`${item.nombre} ${item.resumen} ${item.requisitos} ${item.categoria} ${item.nota}`).includes(term)))
-})
+const filtered = computed(() => sorted.filter(item => coincideBeneficio(item, { categoria: category.value, estado: status.value, tipo: type.value, soloUg: ugOnly.value, busqueda: search.value })))
 const hasFilters = computed(() => Boolean(search.value || category.value || status.value || type.value || ugOnly.value))
 function clearFilters() { void navigateTo('/beneficios', { replace: true }) }
 </script>
@@ -45,8 +38,8 @@ function clearFilters() { void navigateTo('/beneficios', { replace: true }) }
         <p class="benefits-eyebrow"><UIcon name="i-lucide-hexagon" /> <span>BeeDevelopers</span><i aria-hidden="true" /> Beneficios estudiantiles</p>
         <h1>BENEFICIOS DE TU CORREO<span>;</span></h1>
         <p class="benefits-lead">Tu vida universitaria tiene ventajas.<br><strong>Descúbrelas con tu correo UG.</strong></p>
-        <p class="benefits-intro">Servicios institucionales, herramientas y ofertas para estudiantes.<br>Consulta qué incluye cada beneficio y qué necesitas para acceder.</p>
-        <div class="benefits-meta"><span><UIcon name="i-lucide-grid-2x2" /> {{ beneficios.length }} beneficios documentados</span><span><UIcon name="i-lucide-calendar-days" /> Revisión documental: 18 nov 2026</span></div>
+        <p class="benefits-intro">Servicios institucionales, herramientas y ofertas para estudiantes.<br>Explora por programa y consulta sus beneficios incluidos en una sola ficha.</p>
+        <div class="benefits-meta"><span><UIcon name="i-lucide-grid-2x2" /> {{ beneficiosCatalogo.length }} programas y beneficios</span><span><UIcon name="i-lucide-calendar-days" /> Revisión documental: 18 nov 2026</span></div>
       </div>
     </header>
 
@@ -66,7 +59,7 @@ function clearFilters() { void navigateTo('/beneficios', { replace: true }) }
 
       <aside class="benefits-notice"><UIcon name="i-lucide-shield-question" /><p><strong>Infórmate antes de activar.</strong> Publicado no significa canje verificado. No se ha comprobado ninguna oferta externa con una cuenta @ugto.mx. La aceptación, las licencias y la disponibilidad dependen de cada proveedor.</p></aside>
 
-      <div class="benefits-results"><p role="status" aria-live="polite">{{ filtered.length }} {{ filtered.length === 1 ? 'beneficio encontrado' : 'beneficios encontrados' }}<span v-if="category"> · {{ category }}</span></p><span>Explora. Comprueba. Aprovecha.</span></div>
+      <div class="benefits-results"><p role="status" aria-live="polite">{{ filtered.length }} {{ filtered.length === 1 ? 'programa o beneficio encontrado' : 'programas y beneficios encontrados' }}<span v-if="category"> · {{ category }}</span></p><span>Explora. Comprueba. Aprovecha.</span></div>
       <section v-if="filtered.length" class="benefits-grid" aria-label="Catálogo de beneficios">
         <BeneficiosCard v-for="item in filtered.slice(0, limit)" :key="item.id" :beneficio="item" />
       </section>
