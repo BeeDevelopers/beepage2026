@@ -206,10 +206,10 @@ Las imágenes se sirven con `NuxtImg` (`format="webp"`, `loading="lazy"` salvo l
 - **Lo que nos mueve**: Misión (tarjeta navy) y Visión (tarjeta crema) lado a lado, en Space Grotesk 500, con un hexágono de contorno decorativo en la esquina. Debajo, los objetivos con número mono `01`–`03` y una raya amarilla superior.
 - **Valores**: sobre navy, tarjetas blancas con sombra, con un ícono Lucide sobre un hexágono amarillo y el título y el texto debajo.
 - **Actividades**: 6 tarjetas `--bee-navy-raised` en rejilla fija y simétrica (3 columnas en escritorio, 2 hasta 1100 px y 1 hasta 760 px) con foto arriba (16:7), etiqueta amarilla en mono y descripción: DevWeek, SheCodes, BeeMatch, Hackatones y Talent Land, Kermeses y ventas, BeeTech Support.
-- **Comunidad** («Comunidad BeeDevelopers»): mosaico de 4 fotos (la primera de 2×2, la última de dos columnas; en móvil, 2 columnas) y botón «Ver galería completa».
+- **Comunidad** («Comunidad BeeDevelopers»): collage de cinco fotos de convivencia interna: la primera, más ancha (columna de 2.9fr que abarca dos filas, para que la foto grupal panorámica no recorte a nadie), y cuatro en 4:3 en 2 × 2 a su derecha; hasta 1100 px la grande ocupa todo el ancho en 2:1 y las demás van en 2 × 2. Botón «Ver galería completa».
 - **Preguntas frecuentes**: título a la izquierda y `UAccordion` a la derecha.
 - **Únete**: reutiliza `.registration-section`, `.join-steps` y `.registration-panel` del inicio. El panel lleva la llamada, el botón al registro y las redes (`app/utils/socialLinks.ts`, compartido con el footer) para servicio social.
-- Fotos de actividades y de comunidad: pendientes; los lugares se muestran como marcadores punteados. No se incluyen integrantes ni estructura del grupo.
+- Fotos en `public/images/conocenos/` (JPEG recortado: 16:7 para actividades), mostradas con `NuxtImg` en WebP y carga diferida. Una actividad sin `image` muestra un marcador punteado. SheCodes y BeeMatch usan su cartel. No se incluyen integrantes ni estructura del grupo.
 
 ### Catálogo «Beneficios de tu correo»
 
